@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specialized Search Engines Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A tabbed interface was chosen to present the four distinct search engines. This allows for quick, non-linear navigation between topics without overwhelming the user with a long scroll. Each tab reveals a content panel with a description of the tool. This structure is more interactive and organized than a simple document, encouraging exploration and comparison. User flow: Land -> See tabs -> Click tab to switch content. -->
+    <!-- Visualization & Content Choices: The source report is entirely textual. Therefore, no data visualizations like charts are needed. Instead, the information for each search engine is presented in a clean text block within its corresponding tab. To add visual distinction and aid comprehension, simple icons (created with HTML/CSS) will represent the core function of each tool (e.g., IoT for Shodan, Security for VirusTotal). This approach avoids SVG/Mermaid and keeps the focus on the informational content while improving the UI. Goal: Inform -> Method: Tabbed text panels with icons -> Interaction: Click-to-reveal -> Justification: Best for presenting distinct, non-numeric information clearly. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-active {
+            background-color: #ffffff;
+            color: #1f2937;
+            border-bottom-color: transparent;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        }
+        .tab-inactive {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-neutral-50 text-gray-800">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-2">Specialized Search Engines</h1>
+            <p class="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">
+                This interactive guide provides a summary of several specialized search engines. Unlike general-purpose search engines, these tools focus on specific types of data, helping professionals in cybersecurity and IT discovery. Select a tool below to learn more about its unique purpose and use cases.
+            </p>
+        </header>
+
+        <main>
+            <div id="tabs-container" class="flex flex-wrap justify-center border-b border-gray-200 mb-4 -mt-4">
+                <button data-target="shodan" class="tab-button flex items-center justify-center text-sm sm:text-base font-medium py-3 px-4 sm:px-6 rounded-t-lg border-b-2 border-transparent transition-colors duration-300 ease-in-out focus:outline-none">
+                    <span class="w-5 h-5 mr-2 flex items-center justify-center">🌐</span> Shodan
+                </button>
+                <button data-target="censys" class="tab-button flex items-center justify-center text-sm sm:text-base font-medium py-3 px-4 sm:px-6 rounded-t-lg border-b-2 border-transparent transition-colors duration-300 ease-in-out focus:outline-none">
+                     <span class="w-5 h-5 mr-2 flex items-center justify-center">📄</span> Censys
+                </button>
+                <button data-target="virustotal" class="tab-button flex items-center justify-center text-sm sm:text-base font-medium py-3 px-4 sm:px-6 rounded-t-lg border-b-2 border-transparent transition-colors duration-300 ease-in-out focus:outline-none">
+                     <span class="w-5 h-5 mr-2 flex items-center justify-center">🛡️</span> VirusTotal
+                </button>
+                <button data-target="hibp" class="tab-button flex items-center justify-center text-sm sm:text-base font-medium py-3 px-4 sm:px-6 rounded-t-lg border-b-2 border-transparent transition-colors duration-300 ease-in-out focus:outline-none">
+                     <span class="w-5 h-5 mr-2 flex items-center justify-center">🔑</span> Have I Been Pwned
+                </button>
+            </div>
+
+            <div id="content-container">
+                <div id="shodan" class="content-panel bg-white p-6 sm:p-8 rounded-b-lg rounded-tr-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-900"><a href="https://www.shodan.io" class="text-blue-600 hover:underline">Shodan</a>: The IoT Search Engine</h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed">
+                        <p>
+                           Shodan is often called the "search engine for the Internet of Things (IoT)." It indexes devices connected to the internet, including servers, routers, webcams, and industrial control systems. You can use it to find specific versions of software or hardware and see their geographical distribution. For example, a search for "apache 2.4.1" would show you all devices with that string in their header, which is useful for security auditing.
+                        </p>
+                        <p class="p-4 bg-blue-50 border-l-4 border-blue-400 text-blue-800 rounded-r-md">
+                            <strong>Primary Use Case:</strong> Discovering and getting information about internet-connected devices. It's a key tool for security researchers to identify vulnerable systems and for network administrators to monitor their own exposed assets.
+                        </p>
+                    </div>
+                </div>
+                <div id="censys" class="content-panel bg-white p-6 sm:p-8 rounded-b-lg rounded-tr-lg shadow-sm hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-900"><a href="https://censys.io" class="text-blue-600 hover:underline">Censys</a>: The Internet Asset Search Engine</h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed">
+                        <p>
+                            While similar to Shodan, Censys has a distinct focus. Censys indexes not only hosts and devices but also websites, certificates, and various other internet assets. Its primary function is to provide an in-depth view of the internet's public infrastructure. It is used for tasks such as identifying open ports, auditing services, and discovering unauthorized or "rogue" assets within a network.
+                        </p>
+                         <p class="p-4 bg-green-50 border-l-4 border-green-400 text-green-800 rounded-r-md">
+                            <strong>Primary Use Case:</strong> Gaining visibility into an organization's attack surface and understanding the relationships between internet assets. It helps security teams enumerate domains, audit certificates, and find misconfigurations.
+                        </p>
+                    </div>
+                </div>
+                <div id="virustotal" class="content-panel bg-white p-6 sm:p-8 rounded-b-lg rounded-tr-lg shadow-sm hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-900"><a href="https://www.virustotal.com" class="text-blue-600 hover:underline">VirusTotal</a>: The Threat Analysis Platform</h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed">
+                        <p>
+                            VirusTotal is an online service for analyzing suspicious files and URLs. It uses a large number of antivirus engines and website scanners to check for malware and other threats. Users can upload a file or enter a URL, and VirusTotal will provide a comprehensive report on its findings. It also allows users to search by file hash to check if a file has been previously scanned. The community feature adds a layer of human-powered analysis, which can be useful for determining if a detection is a false positive.
+                        </p>
+                         <p class="p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded-r-md">
+                            <strong>Primary Use Case:</strong> Aggregating scan results from multiple antivirus engines to quickly determine if a file or URL is malicious. It's widely used by security professionals and the general public to get a second opinion on potential threats.
+                        </p>
+                    </div>
+                </div>
+                <div id="hibp" class="content-panel bg-white p-6 sm:p-8 rounded-b-lg rounded-tr-lg shadow-sm hidden">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-900"><a href="https://haveibeenpwned.com" class="text-blue-600 hover:underline">Have I Been Pwned</a> (HIBP): The Breach Checker</h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed">
+                        <p>
+                           HIBP is a specialized service that checks if an email address has been compromised in a data breach. Its sole purpose is to tell you if an email and its associated private data (including passwords) have been leaked online. It serves as a crucial security tool, as it can help users understand if their information is at risk, particularly if they reuse passwords across multiple platforms.
+                        </p>
+                         <p class="p-4 bg-red-50 border-l-4 border-red-400 text-red-800 rounded-r-md">
+                            <strong>Primary Use Case:</strong> Allowing individuals and organizations to check if their email addresses or domains have been exposed in known data breaches. This knowledge empowers users to change compromised passwords and improve their security posture.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contentPanels = document.querySelectorAll('.content-panel');
+
+            function setActiveTab(targetId) {
+                tabs.forEach(tab => {
+                    if (tab.dataset.target === targetId) {
+                        tab.classList.add('tab-active');
+                        tab.classList.remove('tab-inactive');
+                    } else {
+                        tab.classList.add('tab-inactive');
+                        tab.classList.remove('tab-active');
+                    }
+                });
+
+                contentPanels.forEach(panel => {
+                    if (panel.id === targetId) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    setActiveTab(tab.dataset.target);
+                });
+            });
+
+            setActiveTab('shodan');
+        });
+    </script>
+</body>
+</html>
